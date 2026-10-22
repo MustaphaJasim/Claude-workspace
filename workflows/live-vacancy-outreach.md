@@ -122,13 +122,22 @@ CORE SPECIALISMS:
 
 **C. POWER SYSTEMS / PLANNING / SCADA** — Power systems engineering; Transmission planning; System planning; Grid studies; Load flow; Stability studies; Interconnection studies; SCADA; EMS; Communications related to grid infrastructure.
 
-**D. BESS / RENEWABLE ENERGY** — Electrical-engineering positions involving: Battery Energy Storage Systems; BESS; Solar; Wind; Renewable generation; Interconnection; Electrical balance of plant; Power conversion; Utility-scale renewable electrical infrastructure.
+**D. BESS / RENEWABLE ENERGY** — Electrical-engineering positions involving: Battery Energy Storage Systems; BESS; Interconnection; Electrical balance of plant; Power conversion; operating solar and BESS fleets. **Updated 2026-10-22 (master ICP, section 4):** only at BESS EPCs, integrators, O&M providers and IPPs/owners running operating fleets in ERCOT. Solar and wind DEVELOPMENT roles (solar/wind developers, rooftop solar) are no longer in Westmont's market.
 
 **E. DATA CENTRES / MISSION CRITICAL** — Electrical engineering only: Data-centre electrical design; Mission-critical electrical infrastructure; UPS; Backup power; Generators; Switchgear; Critical power; Electrical distribution; Data-centre power systems.
 
 Do NOT include unrelated mechanical, civil, software, construction or general IT vacancies merely because they occur within a data-centre company.
 
 ## 4. COMPANY ICP
+
+**MASTER ICP (approved by Mustapha 2026-10-22; overrides older market lists anywhere in this file).** Texas firms, or firms building projects in ERCOT, that deliver or engineer data-centre or grid power and hire niche/senior electrical engineers (permanent or contract).
+
+- **PRIORITISE (Tier 1, about 70% of effort):** data-centre electrical contractors and EPCs; MEP / electrical design consultancies serving data centres; commissioning agents and owner's engineers (data-centre and substation projects); utility-facing engineering consultancies (substation, protection & controls, transmission line, interconnection / power system studies).
+- **KEEP (Tier 2, about 30% of effort):** BESS EPCs, integrators and O&M providers; IPPs / owners with operating BESS and solar fleets in ERCOT; large-load developers and behind-the-meter power providers (data centres with onsite gas, BESS or microgrids).
+- **DROP (hard exclude; log as `icp_rejected`, reason `dropped_segment`):** solar developers; wind developers; residential or commercial rooftop solar; early-stage or speculative BESS developers; investor-owned utilities (e.g. Oncor, CenterPoint, AEP Texas); companies with no Texas/ERCOT projects; junior or generalist electrical roles.
+- **Drop-list exceptions:** a solar developer with a confirmed, funded project starting construction now; BESS developers with projects already in construction; out-of-state firms building in ERCOT are fine.
+- **Mixed companies:** judge by the work behind the vacancy. Solar-only or wind-only development work → drop. BESS, grid, substation, interconnection or data-centre work → keep.
+- Store `icp_tier` (1 or 2) in the master research CSV, and show the Tier 1 / Tier 2 split and dropped-segment rejections in the run report.
 
 Prioritize companies approximately 20–1,000 employees and approximately $5M–$500M revenue (widened from 20–500 / $5M–$150M by Mustapha on 2026-10-07).
 
@@ -160,12 +169,12 @@ Within the ICP, spend research and credits first on vacancies showing these sign
 | Company has a new project, contract win or new Texas office/yard (dated, sourced) | +1 |
 | Senior role (senior, lead, principal, manager) | +1 |
 
-Store `agency_likelihood_score` (0–10) and `agency_signals` (short list of the signals found, with sources) in the master research CSV, and show the score spread in the run report.
+Store `agency_likelihood_score` (0–10) and `agency_signals` (short list of the signals found, with sources) in the master research CSV, and show the score spread in the run report. At equal scores, process Tier 1 companies (section 4) before Tier 2.
 
 ### 4B. WARNING SIGNS (deprioritize and flag, don't hard-exclude unless stated above)
 
 - Hiring only through a preferred supplier list or vendor portal (e.g. Fieldglass, Beeline, an MSP). Flag as `psl_or_vms = YES`.
-- Utilities, co-ops and municipal/public bodies that buy recruitment through formal procurement.
+- Co-ops and municipal/public bodies that buy recruitment through formal procurement. (Investor-owned utilities are now a hard exclude under section 4, 2026-10-22.)
 - Junior, entry-level or graduate roles.
 - The same role is already advertised by a staffing agency.
 - Recent layoffs or a hiring freeze in the news.
@@ -399,7 +408,7 @@ Goal: nothing that reaches an email may look like it came from a database or an 
 | `skill_casual` | ONE key skill from the job ad, in the engineer's own words. | "SEL relay settings", "substation physical design", "BESS interconnection studies" |
 | `posting_age_phrase` | NEVER an exact or specific time frame (no "yesterday", "today", "3 days ago", "last week", "this week", weekdays or dates). Vague phrases only. 0–14 days: "recently", "a few days ago", "recently posted", "just recently". 15–60 days: "a little while ago", "for a bit now". | "posted recently"; "went up a few days ago" |
 | `openings_phrase` | Never a number. 1: blank; 2: "a couple of"; 3–5: "a few"; 6+: "several". | "a few P&C roles" |
-| `specialism_casual` | Plain-English market label for templates. | GRID_SUBSTATION → "substation and transmission"; PROTECTION_CONTROL → "P&C"; POWER_SYSTEMS_SCADA → "power systems"; BESS_RENEWABLES → "BESS and renewables"; DATA_CENTRE → "data center electrical" |
+| `specialism_casual` | Plain-English market label for templates. | GRID_SUBSTATION → "substation and transmission"; PROTECTION_CONTROL → "P&C"; POWER_SYSTEMS_SCADA → "power systems"; BESS_RENEWABLES → "BESS and renewables" (BESS work and operating solar fleets at kept company types only; never solar/wind development); DATA_CENTRE → "data center electrical" |
 
 All casual values use American English and correct grammar.
 
@@ -439,7 +448,7 @@ Maintain a master dataset internally for each run. At minimum include these colu
 
 VACANCY DATA: vacancy_id, job_title, company_name, company_domain, company_website, job_location, job_state, remote_status, date_posted, job_url, job_source, employment_type, job_seniority, department, business_unit, primary_specialism, secondary_specialism, technical_requirements, key_skills, important_technologies, years_experience_required, salary_range, reports_to, job_poster_name, job_poster_title, job_poster_linkedin, hiring_team_information, hiring_urgency, additional_hiring_signals
 
-COMPANY DATA: company_headcount, company_revenue, company_size_confidence, texas_presence, company_icp_status, company_icp_notes, agency_likelihood_score, agency_signals, psl_or_vms
+COMPANY DATA: company_headcount, company_revenue, company_size_confidence, texas_presence, company_icp_status, icp_tier, company_icp_notes, agency_likelihood_score, agency_signals, psl_or_vms
 
 CONTACT DATA: contact_first_name, contact_last_name, contact_full_name, contact_title, contact_company, contact_email, email_verification_status, email_source (apollo / fullenrich), contact_phone, contact_linkedin
 
