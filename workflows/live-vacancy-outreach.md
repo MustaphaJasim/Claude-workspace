@@ -106,11 +106,11 @@ If the requested number cannot be reached while maintaining these standards, ret
 
 ## 3. WESTMONT GLOBAL'S MARKET
 
-PRIMARY GEOGRAPHY: Texas.
+GEOGRAPHY (updated by Mustapha 2026-12-08): Texas, Oklahoma, Louisiana, Arkansas, New Mexico, Tennessee, Mississippi and Arizona. No ERCOT-only rule.
 
-The company must have genuine hiring activity relevant to Texas.
+The company must be based in, or have genuine hiring activity or projects in, one of these states.
 
-Remote US positions may qualify where the role genuinely falls within Westmont's market and can reasonably involve Texas/US talent.
+Remote US positions may qualify where the role genuinely falls within Westmont's market and can reasonably involve talent in these states.
 
 Do not assume that merely being headquartered elsewhere disqualifies a company if it genuinely operates or hires within the target market.
 
@@ -122,33 +122,36 @@ CORE SPECIALISMS:
 
 **C. POWER SYSTEMS / PLANNING / SCADA** — Power systems engineering; Transmission planning; System planning; Grid studies; Load flow; Stability studies; Interconnection studies; SCADA; EMS; Communications related to grid infrastructure.
 
-**D. BESS / RENEWABLE ENERGY** — Electrical-engineering positions involving: Battery Energy Storage Systems; BESS; Interconnection; Electrical balance of plant; Power conversion; operating solar and BESS fleets. **Updated 2026-10-22 (master ICP, section 4):** only at BESS EPCs, integrators, O&M providers and IPPs/owners running operating fleets in ERCOT. Solar and wind DEVELOPMENT roles (solar/wind developers, rooftop solar) are no longer in Westmont's market.
+**D. BESS / RENEWABLE ENERGY** — Electrical-engineering positions involving: Battery Energy Storage Systems; BESS; Interconnection; Electrical balance of plant; Power conversion; operating solar and BESS fleets. **Updated 2026-10-22 (master ICP, section 4):** only at BESS EPCs, integrators, O&M providers and IPPs/owners running operating fleets in the target states (updated 2026-12-08). Solar and wind DEVELOPMENT roles (solar/wind developers, rooftop solar) are no longer in Westmont's market.
 
 **E. DATA CENTRES / MISSION CRITICAL** — Electrical engineering only: Data-centre electrical design; Mission-critical electrical infrastructure; UPS; Backup power; Generators; Switchgear; Critical power; Electrical distribution; Data-centre power systems.
+
+**Technicians count (added by Mustapha 2026-12-08):** relay/protection technicians (B), and electrical testing (NETA) and commissioning technicians (A, D or E, by the work behind the role).
 
 Do NOT include unrelated mechanical, civil, software, construction or general IT vacancies merely because they occur within a data-centre company.
 
 ## 4. COMPANY ICP
 
-**MASTER ICP (approved by Mustapha 2026-10-22; overrides older market lists anywhere in this file).** Texas firms, or firms building projects in ERCOT, that deliver or engineer data-centre or grid power and hire niche/senior electrical engineers (permanent or contract).
+**MASTER ICP (updated by Mustapha 2026-12-08; replaces the 2026-10-22 ICP and overrides older market lists anywhere in this file).** Any company under 100 staff (ideally under 50), based or working in TX, OK, LA, AR, NM, TN, MS or AZ, that hires electrical engineers or technicians (permanent or contract). No revenue band and no ERCOT-only rule. Companies that fit neither tier below still qualify as Tier 3 and are processed after Tier 2.
 
-- **PRIORITISE (Tier 1, about 70% of effort):** data-centre electrical contractors and EPCs; MEP / electrical design consultancies serving data centres; commissioning agents and owner's engineers (data-centre and substation projects); utility-facing engineering consultancies (substation, protection & controls, transmission line, interconnection / power system studies).
-- **KEEP (Tier 2, about 30% of effort):** BESS EPCs, integrators and O&M providers; IPPs / owners with operating BESS and solar fleets in ERCOT; large-load developers and behind-the-meter power providers (data centres with onsite gas, BESS or microgrids).
-- **DROP (hard exclude; log as `icp_rejected`, reason `dropped_segment`):** solar developers; wind developers; residential or commercial rooftop solar; early-stage or speculative BESS developers; investor-owned utilities (e.g. Oncor, CenterPoint, AEP Texas); companies with no Texas/ERCOT projects; junior or generalist electrical roles.
-- **Drop-list exceptions:** a solar developer with a confirmed, funded project starting construction now; BESS developers with projects already in construction; out-of-state firms building in ERCOT are fine.
+- **PRIORITISE (Tier 1, about 70% of effort):** electrical testing and commissioning firms (NETA-type); protection & controls and relay service firms; data-centre electrical contractors/EPCs and MEP / electrical design consultancies; substation, transmission and utility engineering consultancies and contractors; owner's engineers.
+- **KEEP (Tier 2, about 30% of effort):** BESS EPCs, integrators and O&M providers; IPPs with operating fleets; industrial power and electrical equipment service firms; large-load and onsite / behind-the-meter power developers (e.g. data centres with onsite gas, BESS or microgrids).
+- **Roles:** engineers AND technicians (relay/protection, electrical testing and commissioning technicians), plus the specialisms in section 3.
+- **DROP (hard exclude; log as `icp_rejected`, reason `dropped_segment`):** solar developers; wind developers; residential or commercial rooftop solar; early-stage or speculative BESS developers; big investor-owned utilities (e.g. Oncor, CenterPoint, AEP Texas).
+- **Drop-list exceptions:** a solar developer with a confirmed, funded project starting construction now; BESS developers with projects already in construction.
 - **Mixed companies:** judge by the work behind the vacancy. Solar-only or wind-only development work → drop. BESS, grid, substation, interconnection or data-centre work → keep.
-- Store `icp_tier` (1 or 2) in the master research CSV, and show the Tier 1 / Tier 2 split and dropped-segment rejections in the run report.
+- Store `icp_tier` (1, 2 or 3) in the master research CSV, and show the tier split and dropped-segment rejections in the run report.
 
-Prioritize companies approximately 20–1,000 employees and approximately $5M–$500M revenue (widened from 20–500 / $5M–$150M by Mustapha on 2026-10-07).
+Company size (updated by Mustapha 2026-12-08): under 100 employees, ideally under 50. There is no revenue band (the old 20–1,000 employees / $5M–$500M band is retired).
 
 These are useful ICP indicators rather than reasons to fabricate certainty.
 
-If headcount or revenue cannot be reliably established, do NOT automatically reject an otherwise excellent company. Mark `company_size_confidence = LOW` and explain what could and could not be verified.
+If headcount cannot be reliably established, do NOT automatically reject an otherwise excellent company. Mark `company_size_confidence = LOW` and explain what could and could not be verified.
 
 Exclude:
 
 - Recruitment/staffing agencies
-- Primarily defense/military-focused companies
+- Companies that operate strongly in defense/military (kept by Mustapha 2026-12-08)
 - Companies clearly outside Westmont's engineering niche
 - Companies without meaningful relevance to the targeted electrical-engineering markets
 - **Vacancies or companies that say "no agencies", "no third-party recruiters", "principals only" or similar** in the job ad or on the careers page (approved by Mustapha 2026-10-08). Hard exclude; log the vacancy as `icp_rejected` with the reason.
@@ -166,10 +169,10 @@ Within the ICP, spend research and credits first on vacancies showing these sign
 | Vacancy open 20+ days (posted date or repost history), still live | +2 |
 | Company has several similar openings at once | +2 |
 | Rare skill or credential required (e.g. PE license, SEL relay settings, PSCAD/ETAP/PSS/E, ERCOT interconnection, NERC CIP) | +2 |
-| Company has a new project, contract win or new Texas office/yard (dated, sourced) | +1 |
+| Company has a new project, contract win or new office/yard in the target states (dated, sourced) | +1 |
 | Senior role (senior, lead, principal, manager) | +1 |
 
-Store `agency_likelihood_score` (0–10) and `agency_signals` (short list of the signals found, with sources) in the master research CSV, and show the score spread in the run report. At equal scores, process Tier 1 companies (section 4) before Tier 2.
+Store `agency_likelihood_score` (0–10) and `agency_signals` (short list of the signals found, with sources) in the master research CSV, and show the score spread in the run report. At equal scores, process Tier 1 companies (section 4) before Tier 2, then Tier 3.
 
 ### 4B. WARNING SIGNS (deprioritize and flag, don't hard-exclude unless stated above)
 
